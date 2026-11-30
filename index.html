@@ -261,6 +261,13 @@
   .modalnote{font-size:11px;color:#A08A70;line-height:1.6;margin-top:10px}
 
   .foot{text-align:center;font-size:10.5px;color:#A99880;margin-top:16px;line-height:1.6}
+  /* iOS does not zoom into fields when the text is 16px */
+  @media (max-width: 520px){
+    .addrow input, textarea{font-size:16px}
+    .addrow input{padding:9px 12px}
+    textarea{padding:11px 12px;line-height:1.55}
+    .dinput{font-size:16px;padding:6px 8px}
+  }
   @media (prefers-reduced-motion: reduce){
     .app.motion .lpill{animation:none}
     .panel.active,.sheet{animation:none}
