@@ -395,7 +395,7 @@
             <div class="dnum" id="ddayNum">D-0</div>
             <div class="dlab" id="ddayLabel">라오스 UXO 참관<br><span id="ddayDate">날짜를 골라 주세요</span></div>
           </div>
-          <input type="date" class="dinput" id="ddayInput" aria-label="D-Day 날짜">
+          <input type="date" class="dinput" id="ddayInput" aria-label="D-Day 날짜" min="2000-01-01" max="2100-12-31">
         </div>
         <p class="cap">날짜를 바꾸면 바로 저장돼요. 라오스 출발·컨퍼런스·과제 마감 어디에든 쓸 수 있어요.</p>
         <div class="saved" id="ddaySaved"></div>
@@ -780,8 +780,10 @@
     if (p.length !== 3) return null;
     var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
     if (!y || !m || !d) return null;
+    if (y < 2000 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return null;
     var dt = new Date(y, m - 1, d);
-    return isNaN(dt.getTime()) ? null : dt;
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
   }
   function daysUntil(dt) {
     var now = new Date();
@@ -802,6 +804,7 @@
   function renderDday() {
     var saved = read(K.dday, DEFAULT_DDAY);
     var dt = parseDate(saved);
+    if (!dt) { saved = DEFAULT_DDAY; dt = parseDate(saved); write(K.dday, saved); }
     if (ddayInput.value !== saved) ddayInput.value = saved || '';
     if (!dt) {
       ddayNum.textContent = '—';
@@ -818,7 +821,13 @@
   }
   ddayInput.addEventListener('change', function () {
     var v = ddayInput.value;
-    if (!v) return;
+    var dt = parseDate(v);
+    if (!dt) {
+      renderDday();
+      ddaySaved.textContent = '날짜를 다시 골라 주세요';
+      setTimeout(function () { ddaySaved.textContent = ''; }, 2400);
+      return;
+    }
     write(K.dday, v);
     renderDday();
     ddaySaved.textContent = '저장됨 ✓ 이 브라우저에만';
