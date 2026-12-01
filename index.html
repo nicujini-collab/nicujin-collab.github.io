@@ -261,6 +261,102 @@
   .modalnote{font-size:11px;color:#A08A70;line-height:1.6;margin-top:10px}
 
   .foot{text-align:center;font-size:10.5px;color:#A99880;margin-top:16px;line-height:1.6}
+
+  /* ---------- header lock ---------- */
+  .topmid{min-width:0;flex:1}
+  .locktop{
+    flex:0 0 auto;border:1px solid var(--line);background:#FFFDF7;border-radius:999px;
+    padding:7px 11px;font-family:inherit;font-size:11px;font-weight:800;color:#6E5636;
+    white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(150,110,70,.07);
+  }
+  .locktop:active{transform:scale(.97);background:#FFF6E6}
+  .badgerow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .badgerow .live{font-size:10.5px;padding:4px 9px;margin-left:0}
+
+  /* ---------- lock screen ---------- */
+  body.locked .app{display:none}
+  body.locked .backdrop{display:none!important}
+  .lockscreen{
+    position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    padding:24px 20px;overflow-y:auto;
+    background:linear-gradient(180deg,#F7F0E4 0%,#EFE3D2 100%);
+  }
+  body.locked .lockscreen{display:flex}
+  .lockwrap{width:100%;max-width:330px;text-align:center}
+  .lockcrown{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+    background:linear-gradient(180deg,#FDF4DE,#F2E1BB);border:1.5px solid #EAD7AE;
+    display:grid;place-items:center;font-size:28px;
+    box-shadow:0 6px 16px rgba(160,120,60,.16),inset 0 1px 0 #fff;
+  }
+  .lockwrap h1{font-size:18px;font-weight:800;color:#3A2A1C;letter-spacing:-.4px}
+  .lockdesc{font-size:12.5px;color:#8B7864;margin:7px 0 18px;line-height:1.6}
+  .pininput{
+    width:100%;border:1px solid #E7D6BE;border-radius:16px;background:#FFFDF8;
+    padding:15px 10px;text-align:center;font-family:inherit;font-size:26px;font-weight:800;
+    letter-spacing:.55em;text-indent:.55em;color:#3E2C1D;
+  }
+  .pininput::placeholder{color:#DCCBAF;letter-spacing:.35em;text-indent:.35em}
+  .pininput:focus{outline:none;border-color:#C9A272;box-shadow:0 0 0 3px rgba(201,162,114,.2)}
+  .pininput.bad{border-color:#E2A08E;box-shadow:0 0 0 3px rgba(214,110,86,.16);animation:shake .3s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .lockerr{min-height:18px;font-size:12px;font-weight:700;color:#C0603F;margin:9px 0 2px}
+  .remember{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:#7E6C59;margin:7px 0 14px}
+  .remember input{width:17px;height:17px;accent-color:#A5642F}
+  .lockbtn{display:block;width:100%;padding:13px 0;font-size:14px;border-radius:14px}
+  .lockbtn[disabled]{opacity:.65}
+  .lockfoot{font-size:10.5px;color:#A99880;margin-top:14px;line-height:1.65}
+
+  /* ---------- timeline ---------- */
+  .timeline{margin:1px 0 0}
+  .titem{
+    display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:13px;
+    background:#FBF5EA;border:1px solid #F2E7D6;margin-bottom:7px;
+  }
+  .titem:last-child{margin-bottom:0}
+  .ttime{flex:0 0 auto;width:42px;text-align:right;font-variant-numeric:tabular-nums}
+  .ttime b{display:block;font-size:12.5px;font-weight:800;color:#4A3728;line-height:1.3}
+  .ttime span{display:block;font-size:10px;color:#A99880;line-height:1.35}
+  .tbar{flex:0 0 auto;width:2px;align-self:stretch;border-radius:2px;background:#E7D8C0;margin:3px 0}
+  .tbody{flex:1;min-width:0}
+  .ttitle{font-size:12.8px;font-weight:800;color:#43301F;line-height:1.42;word-break:break-word}
+  .tmeta{font-size:10.5px;color:#9A8770;margin-top:2px}
+  .titem.past{background:#FAF7EF;border-color:#F1E9DC}
+  .titem.past .ttitle{color:#A99880;font-weight:700}
+  .titem.past .ttime b{color:#A99880}
+  .titem.now{background:#FFF6E4;border-color:#EDCF9F;box-shadow:0 4px 12px rgba(165,100,47,.12)}
+  .titem.now .tbar{background:#C58A4E}
+  .titem.now .ttitle{color:#7A4A20}
+  .titem.next{background:#FFFDF6;border-color:#EBDCBE}
+  .titem.next .tbar{background:#D9C29F}
+  .tchip{
+    flex:0 0 auto;align-self:center;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;
+    background:#FDF2D8;color:#96690F;white-space:nowrap;
+  }
+  .tchip.now{background:#A5642F;color:#fff}
+  .tchip.pass{background:#F1ECE2;color:#A99880}
+  .notebox{margin-top:10px;background:#FFF8EC;border:1px solid #F0E2C8;border-radius:12px;padding:9px 11px}
+  .notebox div{font-size:11.3px;color:#8A6A3F;line-height:1.55}
+  .notebox div + div{margin-top:4px}
+  .updated{font-size:10.5px;color:#A99880;margin-top:9px;text-align:right}
+  .herolive{
+    margin-top:10px;font-size:12px;font-weight:700;color:#8A5A2B;line-height:1.52;
+    background:#FFF6E6;border:1px solid #EFDDBD;border-radius:12px;padding:9px 11px;
+  }
+
+  /* ---------- sheet task rows ---------- */
+  .srow2{
+    display:flex;align-items:flex-start;gap:8px;padding:10px 11px;border-radius:13px;
+    background:#FBF5EA;border:1px solid #F2E7D6;margin-bottom:7px;
+  }
+  .srow2:last-child{margin-bottom:0}
+  .sid{
+    flex:0 0 auto;font-size:10px;font-weight:800;color:#8E6A3F;background:#FBF1DF;
+    border:1px solid #F0E2C8;border-radius:8px;padding:3px 6px;margin-top:1px;
+  }
+  .srow2 .tbody .ttitle{font-size:12.4px}
+  .srow2 .tsum{font-size:11px;color:#8B7864;line-height:1.52;margin-top:3px;word-break:break-word}
+  .srow2 .chip{align-self:flex-start;margin-top:1px}
   /* iOS does not zoom into fields when the text is 16px */
   @media (max-width: 520px){
     .addrow input, textarea{font-size:16px}
@@ -274,16 +370,37 @@
   }
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="lockscreen" id="lockScreen" role="dialog" aria-modal="true" aria-label="잠금 화면">
+  <div class="lockwrap">
+    <div class="lockcrown" aria-hidden="true">🔐</div>
+    <h1>Mijin's Private Office</h1>
+    <p class="lockdesc">4자리 비밀번호를 넣으면<br>오늘의 오피스가 열려요</p>
+    <form id="lockForm" autocomplete="off" novalidate>
+      <input
+        type="password" class="pininput" id="pinInput" name="pin"
+        inputmode="numeric" pattern="[0-9]*" maxlength="4"
+        autocomplete="off" autocorrect="off" spellcheck="false"
+        placeholder="••••" aria-label="4자리 비밀번호">
+      <div class="lockerr" id="lockErr" role="status" aria-live="polite"></div>
+      <label class="remember" for="rememberPin">
+        <input type="checkbox" id="rememberPin" checked> 이 기기에서 기억하기
+      </label>
+      <button type="submit" class="btn lockbtn" id="lockBtn">열기</button>
+    </form>
+    <p class="lockfoot">일정과 작업함은 암호화되어 있고<br>이 기기에만 저장돼요</p>
+  </div>
+</div>
+
 <div class="app motion" id="app">
 
   <header class="top">
     <div class="crown" aria-hidden="true">👑</div>
-    <div>
+    <div class="topmid">
       <h1>Mijin's Private Office</h1>
       <div class="sub"><i></i>Mijin님 전용 · NB 본부</div>
     </div>
-    <div class="live"><i></i>가동 중</div>
+    <button type="button" class="locktop" id="lockTop" aria-label="잠그기">🔒 잠그기</button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="오피스 탭">
@@ -298,14 +415,31 @@
     <!-- ================= 오피스 맵 ================= -->
     <section class="panel active" id="panel-map" role="tabpanel" aria-labelledby="tab-map">
       <div class="hero">
-        <div class="badge">👑 Mijin 비서실 본부</div>
+        <div class="badgerow">
+          <div class="badge">👑 Mijin 비서실 본부</div>
+          <div class="live"><i></i>가동 중</div>
+        </div>
         <h2>미진 님, 4개 파트가 <br>대기 중이에요</h2>
         <p>방이나 라벨을 눌러 보세요. 파트별 현황과 메모를 바로 볼 수 있어요.</p>
+        <p class="herolive" id="heroLine" hidden></p>
         <div class="pills">
           <button type="button" class="pill on" id="motionBtn" aria-pressed="true">✨ 움직임 ON</button>
           <button type="button" class="pill" id="partsBtn">🟢 4개 파트 가동</button>
           <button type="button" class="pill" id="teamBtn">👥 NB 외 3파트</button>
         </div>
+      </div>
+
+      <div class="card" id="todayCard" hidden>
+        <div class="sectitle"><h3>⏰ 오늘의 스케줄</h3><span class="count" id="todayCount"></span></div>
+        <div class="timeline" id="todayTimeline"></div>
+        <div class="notebox" id="todayNotices" hidden></div>
+        <div class="updated" id="updatedMap"></div>
+      </div>
+
+      <div class="card" id="sheetMiniCard" hidden>
+        <div class="sectitle"><h3>🗂️ 구글 시트 작업함</h3><span class="count" id="sheetMiniCount"></span></div>
+        <div id="sheetMiniList"></div>
+        <div class="updated" id="updatedMini"></div>
       </div>
 
       <div class="mapcard">
@@ -351,10 +485,24 @@
     <section class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
       <div class="phead">
         <h2>📋 작업실</h2>
-        <p>Main Desk · 오늘의 할 일과 진행 상황</p>
+        <p>Main Desk · 오늘의 스케줄과 할 일, 작업함 상황</p>
+      </div>
+
+      <div class="card" id="workScheduleCard" hidden>
+        <div class="sectitle"><h3>⏰ 오늘의 스케줄</h3><span class="count" id="workTodayCount"></span></div>
+        <div class="timeline" id="workTimeline"></div>
+        <div class="notebox" id="workNotices" hidden></div>
+        <div class="updated" id="updatedWork"></div>
+      </div>
+
+      <div class="card" id="workSheetCard" hidden>
+        <div class="sectitle"><h3>🗂️ 구글 시트 작업함</h3><span class="count" id="workSheetCount"></span></div>
+        <div id="workSheetList"></div>
+        <div class="updated" id="updatedSheet"></div>
       </div>
 
       <div class="card">
+        <div class="sectitle"><h3>✍️ 내가 적은 할 일</h3><span class="count" id="workOwnCount"></span></div>
         <div class="seg" id="workSeg" role="group" aria-label="할 일 필터">
           <button type="button" data-filter="all" class="active">전체</button>
           <button type="button" data-filter="active">진행 중</button>
@@ -473,7 +621,9 @@
     memo: 'mijin_office_quick_memo_v2',
     insp: 'mijin_office_inspiration_v2',
     dday: 'mijin_office_dday_v2',
-    motion: 'mijin_office_motion_v2'
+    motion: 'mijin_office_motion_v2',
+    pin: 'mijin_office_pin_v1',
+    remember: 'mijin_office_remember_v1'
   };
 
   var SEED_WORK = [
@@ -679,6 +829,8 @@
     }
     var done = list.filter(function (x) { return x.done; }).length;
     workSummaryEl.textContent = '남은 일 ' + (list.length - done) + ' · 완료 ' + done;
+    var ownCount = document.getElementById('workOwnCount');
+    if (ownCount) ownCount.textContent = list.length + '건';
     Array.prototype.forEach.call(document.querySelectorAll('#workSeg button'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-filter') === f);
     });
@@ -841,11 +993,356 @@
     setTimeout(function () { ddaySaved.textContent = ''; }, 2200);
   });
 
+  /* ---------- encrypted office data + 4-digit lock ---------- */
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  var OFFICE = { blob: null, data: null, busy: false };
+
+  var LK = {
+    screen: document.getElementById('lockScreen'),
+    form: document.getElementById('lockForm'),
+    pin: document.getElementById('pinInput'),
+    err: document.getElementById('lockErr'),
+    remember: document.getElementById('rememberPin'),
+    openBtn: document.getElementById('lockBtn'),
+    lockTop: document.getElementById('lockTop'),
+    heroLine: document.getElementById('heroLine')
+  };
+
+  function b64ToBytes(b64) {
+    var bin = window.atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function cryptoReady() {
+    return !!(window.crypto && window.crypto.subtle && window.TextDecoder && window.TextEncoder);
+  }
+
+  function loadBlob() {
+    if (OFFICE.blob) return Promise.resolve(OFFICE.blob);
+    return fetch('data.enc?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+      if (!r.ok) {
+        var e = new Error('HTTP ' + r.status);
+        e.tag = 'fetch';
+        throw e;
+      }
+      return r.json();
+    }).then(function (json) {
+      OFFICE.blob = json;
+      return json;
+    });
+  }
+
+  function decryptBlob(blob, pin) {
+    var enc = new TextEncoder();
+    return window.crypto.subtle.importKey('raw', enc.encode(pin), { name: 'PBKDF2' }, false, ['deriveKey'])
+      .then(function (base) {
+        return window.crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: b64ToBytes(blob.salt), iterations: blob.iter || 210000, hash: 'SHA-256' },
+          base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      })
+      .then(function (key) {
+        return window.crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(blob.iv) }, key, b64ToBytes(blob.ciphertext));
+      })
+      .then(function (buf) {
+        return JSON.parse(new window.TextDecoder().decode(buf));
+      });
+  }
+
+  function openWith(pin) {
+    return loadBlob().then(function (blob) { return decryptBlob(blob, pin); });
+  }
+
+  /* ---------- time helpers (KST) ---------- */
+  function toMin(hhmm) {
+    var p = String(hhmm || '').split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  }
+  function durLabel(a, b) {
+    var d = b - a;
+    if (d <= 0) return '';
+    if (d < 60) return d + '분';
+    if (d % 60 === 0) return (d / 60) + '시간';
+    return Math.floor(d / 60) + '시간 ' + (d % 60) + '분';
+  }
+  function kstNow() {
+    var now = new Date();
+    try {
+      var date = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(now);
+      var hm = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now);
+      return { date: date, minutes: toMin(hm) };
+    } catch (e) {
+      return {
+        date: now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2),
+        minutes: now.getHours() * 60 + now.getMinutes()
+      };
+    }
+  }
+  function dateLabel(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return '';
+    var dt = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return parseInt(p[1], 10) + '/' + parseInt(p[2], 10) + ' (' + WEEKDAY[dt.getDay()] + ')';
+  }
+
+  /* ---------- rendering ---------- */
+  function renderTimeline(el) {
+    var data = OFFICE.data;
+    var now = kstNow();
+    var live = data.date === now.date;
+    var schedule = data.schedule || [];
+    var nextIdx = -1;
+    if (live) {
+      for (var i = 0; i < schedule.length; i++) {
+        if (toMin(schedule[i].end) > now.minutes) { nextIdx = i; break; }
+      }
+    }
+    if (!schedule.length) {
+      el.innerHTML = '<div class="empty">오늘은 등록된 일정이 없어요.</div>';
+      return;
+    }
+    el.innerHTML = schedule.map(function (item, i) {
+      var s = toMin(item.start), e = toMin(item.end);
+      var cls = '', chip = '';
+      if (live) {
+        if (now.minutes >= e) { cls = 'past'; chip = '<span class="tchip pass">지남</span>'; }
+        else if (now.minutes >= s) { cls = 'now'; chip = '<span class="tchip now">지금</span>'; }
+        else if (i === nextIdx) { cls = 'next'; chip = '<span class="tchip">다음</span>'; }
+      }
+      var meta = [];
+      if (item.tag) meta.push(esc(item.tag));
+      var d = durLabel(s, e);
+      if (d) meta.push(d);
+      return '<div class="titem' + (cls ? ' ' + cls : '') + '">' +
+        '<div class="ttime"><b>' + esc(item.start) + '</b><span>' + esc(item.end) + '</span></div>' +
+        '<div class="tbar"></div>' +
+        '<div class="tbody"><div class="ttitle">' + esc(item.title) + '</div>' +
+        (meta.length ? '<div class="tmeta">' + meta.join(' · ') + '</div>' : '') +
+        '</div>' + chip + '</div>';
+    }).join('');
+  }
+
+  function statusChip(status) {
+    var s = String(status || '').toLowerCase();
+    if (s === 'done' || s === 'complete' || s === 'completed') return '<span class="chip">완료</span>';
+    if (s === 'running' || s === 'doing' || s === 'in_progress') return '<span class="chip amber">진행 중</span>';
+    if (s === 'error' || s === 'failed') return '<span class="chip amber">확인 필요</span>';
+    return '<span class="chip amber">대기</span>';
+  }
+
+  function renderSheetList(el, opts) {
+    opts = opts || {};
+    var tasks = (OFFICE.data.tasks || []).slice().sort(function (a, b) { return b.id - a.id; });
+    if (opts.limit) tasks = tasks.slice(0, opts.limit);
+    if (!tasks.length) {
+      el.innerHTML = '<div class="empty">작업함에 올라온 일이 아직 없어요.</div>';
+      return;
+    }
+    el.innerHTML = tasks.map(function (t) {
+      var sum = (!opts.compact && t.summary) ? '<div class="tsum">' + esc(t.summary) + '</div>' : '';
+      return '<div class="srow2"><span class="sid">#' + esc(t.id) + '</span>' +
+        '<div class="tbody"><div class="ttitle">' + esc(t.title) + '</div>' + sum + '</div>' +
+        statusChip(t.status) + '</div>';
+    }).join('');
+  }
+
+  function paintNotices(el) {
+    var list = OFFICE.data.notices || [];
+    el.innerHTML = list.map(function (n) { return '<div>🔔 ' + esc(n) + '</div>'; }).join('');
+    el.hidden = !list.length;
+  }
+
+  function renderHeroLine() {
+    var data = OFFICE.data;
+    var now = kstNow();
+    var schedule = data.schedule || [];
+    var text;
+    if (data.date !== now.date) {
+      text = '📅 ' + dateLabel(data.date) + ' 기준 화면이에요';
+    } else {
+      var cur = null, next = null;
+      for (var i = 0; i < schedule.length; i++) {
+        var s = toMin(schedule[i].start), e = toMin(schedule[i].end);
+        if (now.minutes >= s && now.minutes < e) cur = schedule[i];
+        else if (now.minutes < s && !next) next = schedule[i];
+      }
+      if (cur) text = '지금 <b>' + esc(cur.title) + '</b> · ' + esc(cur.end) + '까지';
+      else if (next) text = '다음은 <b>' + esc(next.start) + ' ' + esc(next.title) + '</b>';
+      else text = '오늘 일정은 모두 끝났어요';
+      if (cur && next) text += ' · 다음 ' + esc(next.start) + ' ' + esc(next.title);
+    }
+    LK.heroLine.innerHTML = text;
+    LK.heroLine.hidden = false;
+  }
+
+  function renderOffice() {
+    var data = OFFICE.data;
+    var tasks = data.tasks || [];
+    var done = tasks.filter(function (t) {
+      var s = String(t.status || '').toLowerCase();
+      return s === 'done' || s === 'complete' || s === 'completed';
+    }).length;
+    var label = dateLabel(data.date) + ' · ' + (data.schedule || []).length + '건';
+    var updated = '업데이트: ' + data.updated;
+
+    ['todayCard', 'sheetMiniCard', 'workScheduleCard', 'workSheetCard'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = false;
+    });
+
+    document.getElementById('todayCount').textContent = label;
+    document.getElementById('workTodayCount').textContent = label;
+    document.getElementById('sheetMiniCount').textContent = done + '/' + tasks.length + ' 완료';
+    document.getElementById('workSheetCount').textContent = done + '/' + tasks.length + ' 완료';
+
+    renderTimeline(document.getElementById('todayTimeline'));
+    renderTimeline(document.getElementById('workTimeline'));
+    renderSheetList(document.getElementById('sheetMiniList'), { limit: 3, compact: true });
+    renderSheetList(document.getElementById('workSheetList'), {});
+    paintNotices(document.getElementById('todayNotices'));
+    paintNotices(document.getElementById('workNotices'));
+
+    ['updatedMap', 'updatedMini', 'updatedWork', 'updatedSheet'].forEach(function (id) {
+      document.getElementById(id).textContent = updated;
+    });
+  }
+
+  /* ---------- lock / unlock ---------- */
+  function badPin(msg) {
+    LK.err.textContent = msg;
+    LK.pin.classList.remove('bad');
+    void LK.pin.offsetWidth;
+    LK.pin.classList.add('bad');
+    LK.pin.value = '';
+    try { LK.pin.focus(); } catch (e) {}
+  }
+
+  function clearRendered() {
+    ['todayTimeline', 'workTimeline', 'sheetMiniList', 'workSheetList', 'todayNotices', 'workNotices']
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
+    ['todayCard', 'sheetMiniCard', 'workScheduleCard', 'workSheetCard'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
+    ['updatedMap', 'updatedMini', 'updatedWork', 'updatedSheet'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = '';
+    });
+    LK.heroLine.textContent = '';
+    LK.heroLine.hidden = true;
+  }
+
+  function applyUnlocked(data) {
+    OFFICE.data = data;
+    document.body.classList.remove('locked');
+    LK.pin.value = '';
+    LK.err.textContent = '';
+    LK.pin.classList.remove('bad');
+    renderOffice();
+    renderHeroLine();
+  }
+
+  function setBusy(on) {
+    OFFICE.busy = on;
+    LK.openBtn.disabled = on;
+    LK.openBtn.textContent = on ? '여는 중…' : '열기';
+  }
+
+  function submitPin(raw) {
+    if (OFFICE.busy) return;
+    var pin = String(raw || '').replace(/\D/g, '');
+    if (pin.length !== 4) {
+      badPin('4자리 숫자를 넣어 주세요');
+      return;
+    }
+    if (!cryptoReady()) {
+      LK.err.textContent = '이 브라우저에서는 잠금을 열 수 없어요 (https 필요)';
+      return;
+    }
+    setBusy(true);
+    LK.err.textContent = '';
+    openWith(pin).then(function (data) {
+      if (LK.remember.checked) write(K.pin, pin);
+      else write(K.pin, '');
+      write(K.remember, !!LK.remember.checked);
+      applyUnlocked(data);
+    }).catch(function (err) {
+      if (err && err.tag === 'fetch') {
+        LK.err.textContent = '데이터를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요';
+        OFFICE.blob = null;
+      } else {
+        badPin('비밀번호가 맞지 않아요');
+      }
+    }).then(function () { setBusy(false); });
+  }
+
+  function lockNow() {
+    write(K.pin, '');
+    closeModal();
+    OFFICE.data = null;
+    clearRendered();
+    document.body.classList.add('locked');
+    try { window.scrollTo(0, 0); } catch (e) {}
+    LK.err.textContent = '';
+    LK.pin.value = '';
+    try { LK.pin.focus(); } catch (e) {}
+  }
+
+  LK.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    submitPin(LK.pin.value);
+  });
+  LK.pin.addEventListener('input', function () {
+    LK.pin.value = LK.pin.value.replace(/\D/g, '').slice(0, 4);
+    LK.pin.classList.remove('bad');
+    if (LK.err.textContent) LK.err.textContent = '';
+    if (LK.pin.value.length === 4) submitPin(LK.pin.value);
+  });
+  LK.lockTop.addEventListener('click', lockNow);
+  document.addEventListener('keydown', function (e) {
+    if (!document.body.classList.contains('locked')) return;
+    if (e.key === 'Escape') { LK.pin.value = ''; LK.err.textContent = ''; }
+  });
+
+  function bootLock() {
+    LK.remember.checked = read(K.remember, true) !== false;
+    var saved = read(K.pin, '');
+    if (!cryptoReady()) {
+      LK.err.textContent = '이 브라우저에서는 잠금을 열 수 없어요 (https 필요)';
+      return;
+    }
+    if (saved && /^\d{4}$/.test(saved)) {
+      setBusy(true);
+      openWith(saved).then(function (data) {
+        applyUnlocked(data);
+      }).catch(function (err) {
+        if (err && err.tag === 'fetch') {
+          OFFICE.blob = null;
+          LK.err.textContent = '';
+        } else {
+          write(K.pin, '');
+        }
+      }).then(function () { setBusy(false); });
+      return;
+    }
+    try { LK.pin.focus(); } catch (e) {}
+  }
+
   /* ---------- boot ---------- */
   renderMeeting();
   renderWork();
   renderInsp();
   renderDday();
+  bootLock();
   if (state.filter !== 'all') renderWork();
   Array.prototype.forEach.call(document.querySelectorAll('#workSeg button'), function (b) {
     b.classList.toggle('active', b.getAttribute('data-filter') === state.filter);
