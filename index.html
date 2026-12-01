@@ -1128,7 +1128,7 @@
     }).join('');
   }
 
-  function statusChip(status) {
+  function taskChip(status) {
     var s = String(status || '').toLowerCase();
     if (s === 'done' || s === 'complete' || s === 'completed') return '<span class="chip">완료</span>';
     if (s === 'running' || s === 'doing' || s === 'in_progress') return '<span class="chip amber">진행 중</span>';
@@ -1148,7 +1148,7 @@
       var sum = (!opts.compact && t.summary) ? '<div class="tsum">' + esc(t.summary) + '</div>' : '';
       return '<div class="srow2"><span class="sid">#' + esc(t.id) + '</span>' +
         '<div class="tbody"><div class="ttitle">' + esc(t.title) + '</div>' + sum + '</div>' +
-        statusChip(t.status) + '</div>';
+        taskChip(t.status) + '</div>';
     }).join('');
   }
 
@@ -1247,10 +1247,13 @@
     LK.pin.value = '';
     LK.err.textContent = '';
     LK.pin.classList.remove('bad');
-    renderOffice();
-    renderHeroLine();
+    try {
+      renderOffice();
+      renderHeroLine();
+    } catch (e) {
+      if (window.console && window.console.error) window.console.error('office render failed', e);
+    }
   }
-
   function setBusy(on) {
     OFFICE.busy = on;
     LK.openBtn.disabled = on;
